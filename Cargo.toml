@@ -7,3 +7,4 @@ rust-version = "1.94"
 [dependencies]
 crossterm.workspace = true
 ratatui.workspace = true
+rand.workspace = true 
