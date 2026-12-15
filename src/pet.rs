@@ -13,8 +13,8 @@ const MAX_TICKS_WITHOUT_UPDATE: u64 = 8;
 const FOOD_VALUE: u8 = 30;
 
 const THRESHOLD_HUNGER: u8 = 30;
-const THRESHOLD_ENERGY:u8 = 25;
-const THRESHOLD_HAPPINESS:u8 = 35;
+const THRESHOLD_ENERGY: u8 = 25;
+const THRESHOLD_HAPPINESS: u8 = 35;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Mood {
@@ -79,15 +79,15 @@ impl Pet {
         //le _ devant val sert à dire au compilateur "je sais que je n'ai pas encore utilisé cette vaiable
         // ne génére pas de warnings."
 
-        if self.tick_since_update >= MAX_TICKS_WITHOUT_UPDATE || val{
+        if self.tick_since_update >= MAX_TICKS_WITHOUT_UPDATE || val {
             self.update();
             self.tick_since_update = 0;
         }
     }
 
-    pub fn feed(&mut self){
-        if !self.sleeping{self.hunger = self.hunger.saturating_add(FOOD_VALUE).min(100);}
+    pub fn feed(&mut self) {
+        if !self.sleeping {
+            self.hunger = self.hunger.saturating_add(FOOD_VALUE).min(100);
+        }
     }
-
-
 }
