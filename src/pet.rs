@@ -11,6 +11,8 @@ use rand::Rng;
 
 const MAX_TICKS_WITHOUT_UPDATE: u64 = 8;
 const FOOD_VALUE: u8 = 30;
+const PLAY_VALUE: u8 = 27;
+const ENERGY_COMSUMPTION: u8 = 15;
 
 const THRESHOLD_HUNGER: u8 = 30;
 const THRESHOLD_ENERGY: u8 = 25;
@@ -89,5 +91,16 @@ impl Pet {
         if !self.sleeping {
             self.hunger = self.hunger.saturating_add(FOOD_VALUE).min(100);
         }
+    }
+
+    pub fn play(&mut self) {
+        if !self.sleeping {
+            if self.energy >= THRESHOLD_ENERGY {
+                self.happiness = self.happiness.saturating_add(PLAY_VALUE).min(100);
+                self.energy = self.energy.saturating_sub(ENERGY_COMSUMPTION).max(0);
+            }
+            //exeption error message about energy here
+        }
+        //exeption error message about sleeping here
     }
 }
