@@ -1,5 +1,6 @@
 use crate::pet_error::{ErrorLog, PetError};
 use rand::Rng;
+use serde::{Deserialize, Serialize};
 //#[Derive()] demande au compilateur de générer automatiquement plusieurs trait
 //qui sont équivalent à des interfaces pour l'enum Mood sans avoir à les coder à la main
 
@@ -36,7 +37,7 @@ pub enum Mood {
     Sad,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Pet {
     pub name: String,
     pub hunger: u8,

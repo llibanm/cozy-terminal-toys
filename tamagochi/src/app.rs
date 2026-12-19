@@ -13,7 +13,6 @@ use crate::pet_error::ErrorLog;
 //   dans `cargo test`, sans avoir besoin d'ouvrir un terminal.
 // - Recommandé par `ratatui` et facilement réutilisable pour les autres projets (`boids`, `lan-drop`).
 
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Action {
     Feed,
@@ -91,7 +90,10 @@ mod tests {
         app.update(Action::Feed);
         assert_eq!(app.errors.last(), Some(PetError::Sleeping));
         app.update(Action::Play);
-        assert_eq!(app.errors.get_vec(), &[PetError::Sleeping, PetError::Sleeping]);
+        assert_eq!(
+            app.errors.get_vec(),
+            &[PetError::Sleeping, PetError::Sleeping]
+        );
         app.update(Action::ToggleSleep);
         assert!(!app.pet.sleeping);
 

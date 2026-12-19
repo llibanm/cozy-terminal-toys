@@ -1,6 +1,7 @@
 mod app;
 mod pet;
 mod pet_error;
+mod storage;
 mod ui;
 
 use std::io;

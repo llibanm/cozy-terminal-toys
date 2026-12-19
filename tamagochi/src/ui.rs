@@ -155,42 +155,12 @@ fn mood_badge(mood: Mood) -> (&'static str, Color) {
 fn sprite_for_mood(mood: Mood, tick: u64) -> &'static [&'static str] {
     let frame_a = tick.is_multiple_of(2);
     match (mood, frame_a) {
-        (Mood::Happy, true) => &[
-            "  /\\_/\\  ",
-            " ( ^.^ ) ",
-            "  > ~ <  ",
-            " /     \\ ",
-        ],
-        (Mood::Happy, false) => &[
-            "  /\\_/\\  ",
-            " ( ^-^ ) ",
-            " \\> ~ </ ",
-            "  /   \\  ",
-        ],
-        (Mood::Hungry, true) => &[
-            "  /\\_/\\  ",
-            " ( o.o ) ",
-            "  ( ~ )  ",
-            "  /| |\\  ",
-        ],
-        (Mood::Hungry, false) => &[
-            "  /\\_/\\  ",
-            " ( O.O ) ",
-            "  ( o )  ",
-            "  /| |\\  ",
-        ],
-        (Mood::Tired, true) => &[
-            "  /\\_/\\  ",
-            " ( -.- ) ",
-            "  ( _ )  ",
-            "  /   \\  ",
-        ],
-        (Mood::Tired, false) => &[
-            "  /\\_/\\  ",
-            " ( -_- ) ",
-            "  ( o )  ",
-            "  /   \\  ",
-        ],
+        (Mood::Happy, true) => &["  /\\_/\\  ", " ( ^.^ ) ", "  > ~ <  ", " /     \\ "],
+        (Mood::Happy, false) => &["  /\\_/\\  ", " ( ^-^ ) ", " \\> ~ </ ", "  /   \\  "],
+        (Mood::Hungry, true) => &["  /\\_/\\  ", " ( o.o ) ", "  ( ~ )  ", "  /| |\\  "],
+        (Mood::Hungry, false) => &["  /\\_/\\  ", " ( O.O ) ", "  ( o )  ", "  /| |\\  "],
+        (Mood::Tired, true) => &["  /\\_/\\  ", " ( -.- ) ", "  ( _ )  ", "  /   \\  "],
+        (Mood::Tired, false) => &["  /\\_/\\  ", " ( -_- ) ", "  ( o )  ", "  /   \\  "],
         (Mood::Sleeping, true) => &[
             "  /\\_/\\   z ",
             " ( u.u ) Z  ",
@@ -203,17 +173,7 @@ fn sprite_for_mood(mood: Mood, tick: u64) -> &'static [&'static str] {
             "  ( _ )     ",
             "  /___\\     ",
         ],
-        (Mood::Sad, true) => &[
-            "  /\\_/\\  ",
-            " ( T.T ) ",
-            "  ( ^ )  ",
-            "  /   \\  ",
-        ],
-        (Mood::Sad, false) => &[
-            "  /\\_/\\  ",
-            " ( ;.; ) ",
-            "  ( ~ )  ",
-            "  /   \\  ",
-        ],
+        (Mood::Sad, true) => &["  /\\_/\\  ", " ( T.T ) ", "  ( ^ )  ", "  /   \\  "],
+        (Mood::Sad, false) => &["  /\\_/\\  ", " ( ;.; ) ", "  ( ~ )  ", "  /   \\  "],
     }
 }
